@@ -13,7 +13,7 @@ An end-to-end analytics project that monitors banking transactions: a MySQL sche
 - **10,000 transactions worth ₹20.55M** in 2025, with a **93.2 % success rate**; 489 failed (4.9 %), and the rest were reversed.
 - **UPI is the dominant channel** (~4,000 transactions, about 2× debit card); ATM is the least used.
 - Volume is seasonal: **peaks in March–April and July**, with **dips in February and November**, which is useful for staffing and capacity planning.
-- Failed and reversed transactions are tracked by channel and month so operations can spot issues early, and rule-based risk flags queue transactions for manual review.
+- The status breakdown and transaction-level table let operations investigate failed and reversed transactions; the SQL layer also pulls rule-flagged transactions for manual review.
 
 ## 🛠 What's inside
 | Layer | Work done |
