@@ -1,73 +1,48 @@
 # 🏦 Banking Transaction Monitoring System
 
-<p align="center">
-  <strong>SQL · Python · Power BI</strong><br/>
-  Transaction trends • Channel performance • Status monitoring • Rule-based risk review
-</p>
+<p align="center"><strong>SQL · Python · Power BI</strong><br/>
+Transaction trends • Channel performance • Status monitoring • Rule-based risk review</p>
 
-## ## 📊 Power BI Dashboard
-![Banking Transaction Monitoring Dashboard](assets/power%20bi%20dashboard.jpeg)
+An end-to-end analytics project that monitors banking transactions: a MySQL schema and analytical queries, a Python pipeline for data-quality checks and KPI summaries, and a Power BI dashboard for operations and risk teams. Built on a **synthetic** dataset of 500 customers and 10,000 transactions.
 
+**Business question:** how are transaction volumes moving across months and channels, and which transactions need manual risk review?
 
-**Dashboard file:** `Banking_Transaction_Monitoring_Dashboard.pbix`  
-**Dashboard pages planned:** Executive Overview, Risk Review, and Customer & Merchant Insights.
+![Power BI dashboard](assets/dashboard.jpeg)
 
-> To display the real dashboard here, export a screenshot from Power BI Desktop (or use a screenshot of the report canvas) and save it as `assets/dashboard-screenshot.png`. Do not use the conceptual preview as if it were the real report.
+## 🔍 Key findings (from the dashboard)
+- **10,000 transactions worth ₹20.55M** in 2025, with a **93.2 % success rate**; 489 failed (4.9 %), and the rest were reversed.
+- **UPI is the dominant channel** (~4,000 transactions, about 2× debit card); ATM is the least used.
+- Volume is seasonal: **peaks in March–April and July**, with **dips in February and November**, which is useful for staffing and capacity planning.
+- Failed and reversed transactions are tracked by channel and month so operations can spot issues early, and rule-based risk flags queue transactions for manual review.
 
-## ✨ Project Overview
-A portfolio project using SQL, Python, and Power BI to analyze **synthetic** banking transaction activity, monitor transaction channels and statuses, and review rule-flagged transactions.
+## 🛠 What's inside
+| Layer | Work done |
+|---|---|
+| **SQL (MySQL)** | Database and table schema with indexes; queries for monthly trends, channel KPIs, status split, top customers and flagged transactions |
+| **Python (Pandas)** | De-duplication and type/null checks; monthly, channel and risk summaries exported to `data/processed/`; charts |
+| **Power BI** | KPI cards (total, value, successful, failed), status donut, channel and monthly trend charts, transaction detail table ([DAX measures](powerbi/dax_measures.txt), [build guide](powerbi/dashboard_build_guide.md)) |
+| **Notebook** | Exploratory analysis in `notebooks/banking_transaction_analysis.ipynb` |
 
-## 📌 Project Highlights
-- Dataset: 500 synthetic customer records and 10,000 synthetic transaction records.
-- MySQL database setup, table schema, indexes, and analytical SQL queries.
-- Python data-quality checks, KPI summaries, and charts.
-- Jupyter notebook for exploratory analysis.
-- Power BI dashboard build guide and DAX measures.
-- Processed monthly, channel, and risk-flag summary CSVs.
-
-## 🗂️ Repository Structure
+## 🗂️ Structure
 ```text
-assets/
-  dashboard-preview.svg       # Conceptual illustration only; not the actual report
-data/
-  processed/
-    channel_summary.csv
-    monthly_transaction_summary.csv
-    risk_flag_summary.csv
-notebooks/
-  banking_transaction_analysis.ipynb
-powerbi/
-  dashboard_build_guide.md
-  dax_measures.txt
-python/
-  analysis.py
-sql/
-  01_create_database.sql
-  02_create_tables.sql
-  03_analysis_queries.sql
+sql/            01_create_database.sql · 02_create_tables.sql · 03_analysis_queries.sql
+python/         analysis.py
+notebooks/      banking_transaction_analysis.ipynb
+powerbi/        dax_measures.txt · dashboard_build_guide.md
+data/processed/ monthly_transaction_summary.csv · channel_summary.csv · risk_flag_summary.csv
+assets/         dashboard.jpeg
 ```
 
-## ⚙️ Run the Python Analysis
-Install dependencies:
+## ▶️ Run it
 ```bash
 pip install pandas matplotlib
-```
-Then run from the project root after placing `customers.csv` and `transactions.csv` under `data/raw/`:
-```bash
+# place customers.csv and transactions.csv in data/raw/
 python python/analysis.py
 ```
+For SQL: run the three scripts in `sql/` in order in MySQL Workbench, importing the raw CSVs after step 2.
 
-## 🛢️ SQL Setup
-1. Run `sql/01_create_database.sql` in MySQL Workbench.
-2. Run `sql/02_create_tables.sql`.
-3. Import the raw customer and transaction CSV files into their corresponding tables.
-4. Run `sql/03_analysis_queries.sql`.
+## ⚠️ Notes
+The data is synthetic. `risk_flag` comes from simple illustrative rules; it is not a trained fraud model.
 
-## ⚠️ Data & Limitations
-The intended dataset is synthetic. The `risk_flag` field uses simple illustrative rules; it is **not a trained or validated fraud-detection model**. Do not describe this as real bank experience or production fraud detection.
-
-## 💼 Resume Bullet
-> Built a banking transaction analytics portfolio project using SQL, Python (Pandas), and Power BI to analyze synthetic transactions, track channel and monthly KPIs, and review rule-based risk flags.
-
-## Author
-**Yash Kamble**
+## 👤 Author
+**Yash Kamble**, Chemical Engineering, IIT (ISM) Dhanbad · [LinkedIn](https://www.linkedin.com/in/yash-kamble-b92661287/)
